@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EstudaGO — Estude com ritmo, clareza e métrica</title>
+  <meta name="description" content="Treine por tópicos, faça simulados no modo prova com cronômetro e acompanhe estatísticas que mostram seus pontos fortes e fracos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --ink: #101826;
+      --muted: #5e6778;
+      --line: #dbe2eb;
+      --surface: #ffffffcc;
+      --brand: #0f8f75;
+      --brand-soft: #d3f4ec;
+      --spot: #d8ecff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Manrope", ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(820px 520px at 5% -10%, var(--spot), transparent 65%),
+        radial-gradient(700px 480px at 96% 0%, var(--brand-soft), transparent 66%),
+        var(--bg);
+    }
+
+    .font-display {
+      font-family: "Fraunces", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+      letter-spacing: -0.03em;
+    }
+
+    .section-title {
+      font-family: "Fraunces", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+      letter-spacing: -0.03em;
+      color: #111b2e;
+    }
+
+    .muted { color: var(--muted); }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(169, 185, 205, 0.5);
+      box-shadow: 0 10px 30px rgba(12, 26, 50, 0.08);
+    }
+
+    .premium-card {
+      background: var(--surface);
+      border-color: rgba(167, 182, 202, 0.55);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 14px 38px rgba(16, 24, 38, 0.07);
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    .premium-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(15, 143, 117, 0.55);
+      box-shadow: 0 20px 46px rgba(16, 24, 38, 0.12);
+    }
+
+    .btn-primary {
+      background: linear-gradient(130deg, #102235 0%, #0f8f75 55%, #29b198 100%);
+      box-shadow: 0 12px 24px rgba(16, 34, 53, 0.24);
+      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: saturate(1.08);
+      box-shadow: 0 16px 28px rgba(16, 34, 53, 0.28);
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.84);
+    }
+
+    .section-divider {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .section-divider::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #b5c2d2, transparent);
+    }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 500ms ease, transform 500ms ease;
+      will-change: opacity, transform;
+    }
+
+    .scroll-reveal[data-delay="1"] { transition-delay: 120ms; }
+    .scroll-reveal[data-delay="2"] { transition-delay: 220ms; }
+    .scroll-reveal[data-delay="3"] { transition-delay: 320ms; }
+
+    .scroll-reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="min-h-screen text-zinc-900 antialiased">
+  <!-- Top bar -->
+  <header class="glass-nav sticky top-0 z-50 border-b backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-[#11243a] via-[#0f8f75] to-[#2dbca0]" aria-hidden="true"></div>
+        <div class="leading-tight">
+          <div class="text-sm font-semibold tracking-tight">Estuda<span class="text-emerald-600">GO</span></div>
+          <div class="text-[11px] text-zinc-500">Concurso • Treino • Simulado</div>
+        </div>
+      </div>
+
+      <nav class="hidden items-center gap-6 text-sm text-zinc-700 md:flex">
+        <a class="hover:text-zinc-900" href="#features">Recursos</a>
+        <a class="hover:text-zinc-900" href="#como-funciona">Como funciona</a>
+        <a class="hover:text-zinc-900" href="#preco">Preço</a>
+        <a class="hover:text-zinc-900" href="#faq">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#cta" class="btn-secondary hidden rounded-xl border px-4 py-2 text-sm font-medium text-zinc-900 hover:bg-zinc-50 md:inline-flex">Ver demo</a>
+        <a href="#cta" class="btn-primary inline-flex rounded-xl px-4 py-2 text-sm font-semibold text-white">Baixar o app</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="section-divider relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 opacity-60">
+      <div class="absolute -top-24 right-[-120px] h-80 w-80 rounded-full bg-emerald-200 blur-3xl"></div>
+      <div class="absolute -bottom-24 left-[-120px] h-80 w-80 rounded-full bg-sky-200 blur-3xl"></div>
+    </div>
+
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
+      <div class="relative scroll-reveal">
+        <p class="inline-flex items-center gap-2 rounded-full border border-zinc-300/80 bg-white/80 px-3 py-1 text-xs font-semibold text-zinc-700">
+          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+          7 dias grátis • R$ 23,90/mês
+        </p>
+
+        <h1 class="section-title mt-5 text-4xl font-semibold leading-tight md:text-5xl">
+          Estude para concursos com <span class="text-emerald-600">ritmo</span>,
+          <br class="hidden md:block" />
+          <span class="text-zinc-900">clareza</span> e <span class="text-zinc-900">métrica</span>.
+        </h1>
+
+        <p class="muted mt-4 max-w-xl text-base leading-relaxed md:text-lg">
+          Treine por tópicos, faça simulados inéditos no modo prova (com cronômetro) e acompanhe
+          estatísticas que mostram exatamente seus pontos fortes e fracos — para evoluir mais rápido.
+        </p>
+
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a href="#cta" class="btn-primary inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold text-white">Começar agora</a>
+          <a href="#features" class="btn-secondary inline-flex items-center justify-center rounded-xl border px-5 py-3 text-sm font-semibold text-zinc-900 hover:bg-zinc-50">Ver recursos</a>
+        </div>
+
+        <div class="mt-7 grid grid-cols-3 gap-3 text-center">
+          <div class="premium-card rounded-2xl border p-3">
+            <div class="text-lg font-semibold">Modo Prova</div>
+            <div class="muted text-xs">cronômetro + blocos</div>
+          </div>
+          <div class="premium-card rounded-2xl border p-3">
+            <div class="text-lg font-semibold">Relatórios</div>
+            <div class="muted text-xs">forças e fraquezas</div>
+          </div>
+          <div class="premium-card rounded-2xl border p-3">
+            <div class="text-lg font-semibold">Evolução</div>
+            <div class="muted text-xs">linha do tempo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mockup -->
+      <div class="relative scroll-reveal" data-delay="1">
+        <div class="premium-card rounded-3xl border">
+          <div class="flex items-center justify-between border-b border-zinc-200 px-5 py-4">
+            <div class="text-sm font-semibold">Preview do app</div>
+            <div class="text-xs text-zinc-500">(substitua por screenshots reais)</div>
+          </div>
+
+          <div class="p-5">
+            <div class="grid gap-4">
+              <div class="premium-card rounded-2xl border p-4">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="text-sm font-semibold">Treino • Português</div>
+                    <div class="mt-1 text-xs text-zinc-500">Concordância • Regência • Crase</div>
+                  </div>
+                  <span class="rounded-full bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700">+ foco</span>
+                </div>
+                <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-zinc-100">
+                  <div class="h-full w-[62%] rounded-full bg-emerald-600"></div>
+                </div>
+                <div class="mt-2 flex items-center justify-between text-xs text-zinc-500">
+                  <span>Desempenho</span>
+                  <span>62%</span>
+                </div>
+              </div>
+
+              <div class="premium-card rounded-2xl border p-4">
+                <div class="flex items-center justify-between">
+                  <div class="text-sm font-semibold">Simulado inédito</div>
+                  <span class="rounded-full bg-zinc-900 px-2 py-1 text-xs font-semibold text-white">modo prova</span>
+                </div>
+                <div class="mt-2 grid grid-cols-3 gap-2 text-center">
+                  <div class="rounded-xl bg-zinc-50 p-2">
+                    <div class="text-xs text-zinc-500">Questões</div>
+                    <div class="text-sm font-semibold">40</div>
+                  </div>
+                  <div class="rounded-xl bg-zinc-50 p-2">
+                    <div class="text-xs text-zinc-500">Tempo</div>
+                    <div class="text-sm font-semibold">60 min</div>
+                  </div>
+                  <div class="rounded-xl bg-zinc-50 p-2">
+                    <div class="text-xs text-zinc-500">Blocos</div>
+                    <div class="text-sm font-semibold">4</div>
+                  </div>
+                </div>
+                <button class="btn-primary mt-3 w-full rounded-xl px-4 py-2 text-sm font-semibold text-white">Iniciar agora</button>
+              </div>
+
+              <div class="premium-card rounded-2xl border p-4">
+                <div class="text-sm font-semibold">Relatório rápido</div>
+                <div class="mt-2 grid grid-cols-2 gap-2 text-xs">
+                  <div class="rounded-xl bg-zinc-50 p-3">
+                    <div class="text-zinc-500">Ponto forte</div>
+                    <div class="mt-1 font-semibold">Interpretação</div>
+                  </div>
+                  <div class="rounded-xl bg-zinc-50 p-3">
+                    <div class="text-zinc-500">Ponto fraco</div>
+                    <div class="mt-1 font-semibold">Crase</div>
+                  </div>
+                </div>
+                <div class="mt-3 text-xs text-zinc-500">
+                  Dica: 15 min/dia em “Crase” por 7 dias costuma aumentar sua taxa de acerto.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-3">
+          <div class="premium-card rounded-2xl border p-4">
+            <div class="muted text-xs">Compatível</div>
+            <div class="mt-1 text-sm font-semibold">iOS e Android</div>
+          </div>
+          <div class="premium-card rounded-2xl border p-4">
+            <div class="muted text-xs">Foco</div>
+            <div class="mt-1 text-sm font-semibold">Questões + Simulados</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social proof -->
+  <section class="section-divider border-y border-zinc-200/80 bg-white/35">
+    <div class="mx-auto max-w-6xl px-4 py-10">
+      <div class="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
+        <div>
+          <h2 class="section-title text-lg font-semibold">Feito para quem quer constância (sem adivinhação)</h2>
+          <p class="muted mt-1 text-sm">Substitua estes “chips” por bancas/concursos que vocês cobrem.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="premium-card inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold text-zinc-700">Cebraspe</span>
+          <span class="premium-card inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold text-zinc-700">FGV</span>
+          <span class="premium-card inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold text-zinc-700">Cesgranrio</span>
+          <span class="premium-card inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold text-zinc-700">FCC</span>
+          <span class="premium-card inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold text-zinc-700">Vunesp</span>
+          <span class="premium-card inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold text-zinc-700">Instituto AOCP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="mx-auto max-w-6xl px-4 py-14 md:py-20">
+    <div class="max-w-2xl scroll-reveal">
+      <h2 class="section-title text-3xl font-semibold">Recursos que viram resultado</h2>
+      <p class="muted mt-3">Modo simulado/prova de verdade + estatísticas úteis (não só “números bonitos”).</p>
+    </div>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      <div class="premium-card scroll-reveal rounded-3xl border p-5">
+        <div class="flex items-start justify-between gap-3">
+          <div class="text-base font-semibold tracking-tight">Modo Simulado / Modo Prova</div>
+          <span class="shrink-0 rounded-full bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700">Alta conversão</span>
+        </div>
+        <p class="muted mt-3 text-sm leading-relaxed">Cronômetro, desempenho por bloco e simulados inéditos (quando disponíveis).</p>
+      </div>
+
+      <div class="premium-card scroll-reveal rounded-3xl border p-5" data-delay="1">
+        <div class="flex items-start justify-between gap-3">
+          <div class="text-base font-semibold tracking-tight">Estatísticas e relatórios</div>
+          <span class="shrink-0 rounded-full bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700">Clareza</span>
+        </div>
+        <p class="muted mt-3 text-sm leading-relaxed">Pontos fortes e fracos por matéria/tópico + evolução ao longo do tempo.</p>
+      </div>
+
+      <div class="premium-card scroll-reveal rounded-3xl border p-5" data-delay="2">
+        <div class="flex items-start justify-between gap-3">
+          <div class="text-base font-semibold tracking-tight">Treino por tópicos</div>
+          <span class="shrink-0 rounded-full bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700">Foco</span>
+        </div>
+        <p class="muted mt-3 text-sm leading-relaxed">Escolha o que treinar agora, sem se perder em listas gigantes.</p>
+      </div>
+
+      <div class="premium-card scroll-reveal rounded-3xl border p-5">
+        <div class="flex items-start justify-between gap-3">
+          <div class="text-base font-semibold tracking-tight">Revisão inteligente</div>
+          <span class="shrink-0 rounded-full bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700">Eficiência</span>
+        </div>
+        <p class="muted mt-3 text-sm leading-relaxed">Retorne ao que você errou (e ao que quase acertou) com prioridade.</p>
+      </div>
+
+      <div class="premium-card scroll-reveal rounded-3xl border p-5" data-delay="1">
+        <div class="flex items-start justify-between gap-3">
+          <div class="text-base font-semibold tracking-tight">Ranking e gamificação</div>
+          <span class="shrink-0 rounded-full bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700">Constância</span>
+        </div>
+        <p class="muted mt-3 text-sm leading-relaxed">Evolua com metas e motivação, sem perder o objetivo principal: aprovação.</p>
+      </div>
+
+      <div class="premium-card scroll-reveal rounded-3xl border p-5" data-delay="2">
+        <div class="flex items-start justify-between gap-3">
+          <div class="text-base font-semibold tracking-tight">Sincronização e progresso</div>
+          <span class="shrink-0 rounded-full bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700">Continuidade</span>
+        </div>
+        <p class="muted mt-3 text-sm leading-relaxed">Seu histórico fica salvo e acompanha sua jornada.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="como-funciona" class="section-divider border-y border-zinc-200/80 bg-white/35">
+    <div class="mx-auto max-w-6xl px-4 py-14 md:py-20">
+      <div class="max-w-2xl scroll-reveal">
+        <h2 class="section-title text-3xl font-semibold">Como funciona</h2>
+        <p class="muted mt-3">Um fluxo simples para você estudar todo dia — e enxergar progresso real.</p>
+      </div>
+
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        <div class="premium-card scroll-reveal rounded-3xl border p-6">
+          <div class="flex items-center gap-3">
+            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-900 text-sm font-bold text-white">1</div>
+            <div class="text-base font-semibold">Escolha o objetivo</div>
+          </div>
+          <p class="muted mt-3 text-sm leading-relaxed">Selecione concurso/banca e matérias. Se preferir, comece pelo básico e refine depois.</p>
+        </div>
+
+        <div class="premium-card scroll-reveal rounded-3xl border p-6" data-delay="1">
+          <div class="flex items-center gap-3">
+            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-900 text-sm font-bold text-white">2</div>
+            <div class="text-base font-semibold">Treine e faça simulados</div>
+          </div>
+          <p class="muted mt-3 text-sm leading-relaxed">Faça sessões curtas de treino por tópico e, quando estiver pronto, use o modo prova com cronômetro.</p>
+        </div>
+
+        <div class="premium-card scroll-reveal rounded-3xl border p-6" data-delay="2">
+          <div class="flex items-center gap-3">
+            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-900 text-sm font-bold text-white">3</div>
+            <div class="text-base font-semibold">Ajuste pelo relatório</div>
+          </div>
+          <p class="muted mt-3 text-sm leading-relaxed">Veja seus pontos fracos por bloco e ganhe um plano claro do que estudar nos próximos dias.</p>
+        </div>
+      </div>
+
+      <div class="premium-card scroll-reveal mt-10 rounded-3xl border p-6 md:p-8">
+        <div class="grid gap-6 md:grid-cols-3 md:items-center">
+          <div class="md:col-span-2">
+            <h3 class="text-xl font-semibold tracking-tight">O que muda na prática</h3>
+            <p class="muted mt-2 text-sm leading-relaxed">Em vez de estudar “no escuro”, você passa a ter um ciclo: treina → mede → ajusta. Isso reduz ansiedade e aumenta a consistência.</p>
+            <ul class="mt-4 grid gap-2 text-sm text-zinc-700">
+              <li class="flex gap-2"><span class="mt-0.5 h-2 w-2 rounded-full bg-emerald-600"></span> Menos tempo perdido em conteúdos que você já domina.</li>
+              <li class="flex gap-2"><span class="mt-0.5 h-2 w-2 rounded-full bg-emerald-600"></span> Mais foco no que mais cai e no que mais te derruba.</li>
+              <li class="flex gap-2"><span class="mt-0.5 h-2 w-2 rounded-full bg-emerald-600"></span> Melhor performance no dia da prova (por hábito de cronômetro e blocos).</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-zinc-900 p-5 text-white">
+            <div class="text-sm font-semibold">Exemplo de rotina</div>
+            <div class="mt-2 text-xs text-white/80">(ajuste para o seu perfil)</div>
+            <div class="mt-4 space-y-2 text-sm">
+              <div class="flex items-center justify-between rounded-xl bg-white/10 px-3 py-2"><span>Seg–Sex</span><span class="font-semibold">25 min</span></div>
+              <div class="flex items-center justify-between rounded-xl bg-white/10 px-3 py-2"><span>Sábado</span><span class="font-semibold">1 simulado</span></div>
+              <div class="flex items-center justify-between rounded-xl bg-white/10 px-3 py-2"><span>Domingo</span><span class="font-semibold">revisão</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="preco" class="mx-auto max-w-6xl px-4 py-14 md:py-20">
+    <div class="max-w-2xl scroll-reveal">
+      <h2 class="section-title text-3xl font-semibold">Preço simples</h2>
+      <p class="muted mt-3">Sem pegadinha: teste 7 dias e veja se faz sentido para sua rotina.</p>
+    </div>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+      <div class="premium-card scroll-reveal rounded-3xl border p-7">
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="text-lg font-semibold">Mensal</div>
+            <div class="muted mt-1 text-sm">Ideal para começar hoje</div>
+          </div>
+          <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">7 dias grátis</span>
+        </div>
+
+        <div class="mt-6">
+          <div class="text-4xl font-semibold tracking-tight">R$ 23,90</div>
+          <div class="muted mt-1 text-sm">por mês • cancelamento a qualquer momento</div>
+        </div>
+
+        <ul class="mt-6 space-y-2 text-sm text-zinc-700">
+          <li class="flex gap-2"><span class="mt-0.5 h-2 w-2 rounded-full bg-emerald-600"></span> Treino por tópicos</li>
+          <li class="flex gap-2"><span class="mt-0.5 h-2 w-2 rounded-full bg-emerald-600"></span> Simulado/Prova com cronômetro</li>
+          <li class="flex gap-2"><span class="mt-0.5 h-2 w-2 rounded-full bg-emerald-600"></span> Estatísticas e relatórios</li>
+          <li class="flex gap-2"><span class="mt-0.5 h-2 w-2 rounded-full bg-emerald-600"></span> Ranking e metas</li>
+        </ul>
+
+        <a href="#cta" class="btn-primary mt-7 inline-flex w-full items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold text-white">Assinar agora</a>
+        <div class="muted mt-3 text-center text-xs">Ajuste este texto com as políticas reais da sua assinatura.</div>
+      </div>
+
+      <div class="premium-card scroll-reveal rounded-3xl border p-7" data-delay="1">
+        <div class="text-lg font-semibold">Links e provas sociais</div>
+        <p class="muted mt-2 text-sm leading-relaxed">
+          Coloque aqui: links das lojas, prints reais, depoimentos e/ou nota do app. Isso aumenta conversão.
+        </p>
+
+        <div class="premium-card mt-6 rounded-2xl border p-5">
+          <div class="text-sm font-semibold">O que inserir</div>
+          <ul class="muted mt-2 list-disc space-y-1 pl-5 text-sm">
+            <li>Link Google Play</li>
+            <li>Link App Store</li>
+            <li>2–4 screenshots reais do app</li>
+            <li>Depoimentos (prints) e/ou avaliações</li>
+          </ul>
+        </div>
+
+        <div class="premium-card mt-4 rounded-2xl border p-5">
+          <div class="text-sm font-semibold">Páginas legais</div>
+          <p class="muted mt-2 text-sm">
+            <a class="underline" href="./privacy-policy.html">Política de Privacidade</a> •
+            <a class="underline" href="./terms.html">Termos de Uso</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" class="section-divider border-y border-zinc-200/80 bg-white/25">
+    <div class="mx-auto max-w-6xl px-4 py-14 md:py-20">
+      <div class="scroll-reveal rounded-3xl border border-zinc-200/50 bg-gradient-to-br from-[#102235] via-[#0f8f75] to-[#12335a] p-7 text-white shadow-[0_20px_45px_rgba(16,24,38,0.24)] md:p-10">
+        <div class="grid gap-8 md:grid-cols-2 md:items-center">
+          <div>
+            <h2 class="section-title text-3xl font-semibold text-white">Pronto para estudar com direção?</h2>
+            <p class="mt-3 text-sm leading-relaxed text-white/80">Comece pelo trial de 7 dias. Se fizer sentido, continue. Se não fizer, cancele.</p>
+
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+              <a href="#" class="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-semibold text-zinc-900 shadow-sm hover:bg-zinc-100">Google Play</a>
+              <a href="#" class="inline-flex items-center justify-center rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/15">App Store</a>
+            </div>
+
+            <p class="mt-4 text-xs text-white/70">Substitua os links acima pelos links reais das lojas.</p>
+          </div>
+
+          <div class="rounded-2xl border border-white/15 bg-white/10 p-6">
+            <div class="text-sm font-semibold">Checklist rápido antes de publicar</div>
+            <ul class="mt-3 space-y-2 text-sm text-white/80">
+              <li class="flex gap-2"><span class="mt-0.5 h-2 w-2 rounded-full bg-emerald-400"></span> 1 headline forte + 1 CTA</li>
+              <li class="flex gap-2"><span class="mt-0.5 h-2 w-2 rounded-full bg-emerald-400"></span> 6 recursos em cards</li>
+              <li class="flex gap-2"><span class="mt-0.5 h-2 w-2 rounded-full bg-emerald-400"></span> Preço visível + trial</li>
+              <li class="flex gap-2"><span class="mt-0.5 h-2 w-2 rounded-full bg-emerald-400"></span> FAQ (reduz suporte)</li>
+              <li class="flex gap-2"><span class="mt-0.5 h-2 w-2 rounded-full bg-emerald-400"></span> 2–4 prints reais</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="mx-auto max-w-6xl px-4 py-14 md:py-20">
+    <div class="max-w-2xl scroll-reveal">
+      <h2 class="section-title text-3xl font-semibold">Dúvidas frequentes</h2>
+      <p class="muted mt-3">Respostas curtas para reduzir fricção na compra.</p>
+    </div>
+
+    <div class="mt-8 grid gap-3">
+      <!-- FAQ item -->
+      <details class="premium-card scroll-reveal rounded-3xl border p-5">
+        <summary class="cursor-pointer text-base font-semibold">O que é o EstudaGO?</summary>
+        <p class="muted mt-3 text-sm leading-relaxed">O EstudaGO é um app de preparação para concursos com foco em prática inteligente: treino por tópicos, modo simulado/prova com cronômetro e relatórios para você evoluir com clareza.</p>
+      </details>
+
+      <details class="premium-card scroll-reveal rounded-3xl border p-5" data-delay="1">
+        <summary class="cursor-pointer text-base font-semibold">Tem período de teste?</summary>
+        <p class="muted mt-3 text-sm leading-relaxed">Sim. Você pode testar por 7 dias. Se não for para você, cancele antes do fim do trial.</p>
+      </details>
+
+      <details class="premium-card scroll-reveal rounded-3xl border p-5" data-delay="2">
+        <summary class="cursor-pointer text-base font-semibold">Quanto custa?</summary>
+        <p class="muted mt-3 text-sm leading-relaxed">R$ 23,90/mês (com 7 dias de teste). Você pode cancelar a qualquer momento nas configurações da loja.</p>
+      </details>
+
+      <details class="premium-card scroll-reveal rounded-3xl border p-5">
+        <summary class="cursor-pointer text-base font-semibold">Funciona offline?</summary>
+        <p class="muted mt-3 text-sm leading-relaxed">Uma parte do conteúdo pode ser usada offline (dependendo do que estiver baixado no app). Em geral, para atualizar questões, estatísticas e sincronizar progresso, é necessário internet.</p>
+      </details>
+
+      <details class="premium-card scroll-reveal rounded-3xl border p-5" data-delay="1">
+        <summary class="cursor-pointer text-base font-semibold">Quais concursos/bancas tem?</summary>
+        <p class="muted mt-3 text-sm leading-relaxed">O foco é cobrir as principais bancas e concursos do Brasil. Você escolhe seu objetivo no app e estuda por temas e questões. (Ajuste este texto para seu recorte real.)</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="section-divider border-t border-zinc-200/80 bg-white/45">
+    <div class="mx-auto max-w-6xl px-4 py-10">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+        <div class="text-sm">
+          <div class="font-semibold">Estuda<span class="text-emerald-600">GO</span></div>
+          <div class="muted mt-1 text-xs">© <span id="year"></span> • Todos os direitos reservados</div>
+        </div>
+
+        <div class="flex flex-wrap gap-4 text-sm text-zinc-600">
+          <a href="./privacy-policy.html" class="hover:text-zinc-900">Política de Privacidade</a>
+          <a href="./terms.html" class="hover:text-zinc-900">Termos</a>
+          <a href="#" class="hover:text-zinc-900">Suporte</a>
+          <a href="#" class="hover:text-zinc-900">Contato</a>
+        </div>
+      </div>
+
+      <div class="muted mt-6 text-xs">
+        Observação: Esta página é um template v1. Substitua textos genéricos por informações reais do app (conteúdo, cobertura de bancas, links das lojas e prints).
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const revealItems = document.querySelectorAll('.scroll-reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach((item) => io.observe(item));
+  </script>
+</body>
+</html>
